@@ -510,7 +510,7 @@ vim.api.nvim_set_keymap('n', '<Leader>?', '<Plug>(leap-backward-to)', {})
 -- https://neovim.io/doc/user/options.html#'termguicolors'
 vim.opt.termguicolors = true
 
-vim.cmd.colorscheme "catppuccin-latte"
+vim.cmd.colorscheme "catppuccin-mocha"
 
 vim.cmd([[
   autocmd TextYankPost * silent! lua vim.highlight.on_yank({ higroup = "HighlightedyankRegion", timeout = 400 })
@@ -578,7 +578,7 @@ vim.opt.listchars = {
 vim.cmd([[
   " Recognize some extensions known to have JSON with comments.
   autocmd BufNewFile,BufRead tsconfig.json setlocal filetype=jsonc
-
+  let g:neoformat_enabled_python = ['yapf']
   " To have Neoformat run Prettier on save:
   augroup fmt
     autocmd!

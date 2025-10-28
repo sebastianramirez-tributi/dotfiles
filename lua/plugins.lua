@@ -208,6 +208,66 @@ return require('packer').startup(function(use)
     end
   }
 
+  use {
+    'olimorris/codecompanion.nvim',
+    dependencies = {
+      'nvim-treesitter/nvim-treesitter',
+      'nvim-lua/plenary.nvim',
+      {
+        'stevearc/dressing.nvim', -- Optional: Improves the default Neovim UI
+        opts = {},
+      },
+    },
+    config = function()
+      require('codecompanion').setup {
+        strategies = {
+          chat = {
+            adapter = 'gemini',
+          },
+          inline = {
+            adapter = 'gemini',
+          },
+        },
+        gemini = function()
+          return require("codecompanion.adapters").extend("gemini", {
+            schema = {
+              model = {
+                default = "gemini-2.5-flash",
+              },
+            },
+          })
+        end,
+      }
+    end,
+		-- opts = {
+		-- 	strategies = {
+		-- 		chat = {
+		-- 			adapter = "gemini",
+		-- 		},
+		-- 		inline = {
+		-- 			adapter = "gemini",
+		-- 		},
+		-- 	},
+		-- 	gemini = function()
+		-- 		return require("codecompanion.adapters").extend("gemini", {
+		-- 			schema = {
+		-- 				model = {
+  --             default = 'gemini-2.0-flash',
+		-- 				},
+		-- 			},
+		-- 			env = {
+  --           api_key = 'AIzaSyCNN6D5TrtnElxaepNrpTauZEGCSygUZEc'
+		-- 			},
+		-- 		})
+		-- 	end,
+		-- 	display = {
+		-- 		diff = {
+		-- 			provider = "mini_diff",
+		-- 		},
+		-- 	},
+		-- },
+  }
+
   -- Automatically set up your configuration after cloning packer.nvim.
   -- Put this at the end after all plugins.
   if packer_bootstrap then
