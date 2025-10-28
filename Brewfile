@@ -33,13 +33,7 @@ brew "zoxide"
 brew "zsh-completions"
 brew "universal-ctags/universal-ctags/universal-ctags", args: ["HEAD"]
 
-cask "figma"
-cask "firefox"
 cask "font-iosevka" # https://github.com/be5invis/Iosevka
-cask "flycut"
 cask "github"
-cask "google-chrome"
 cask "kitty"
-cask "krisp"
 cask "ngrok"
-cask "qbserve"
